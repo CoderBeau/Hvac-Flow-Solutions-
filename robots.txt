@@ -2,5 +2,7 @@ User-agent: *
 Disallow: /contractor-form.html
 Disallow: /homeowner-form.html
 Disallow: /templates/
+Disallow: /README.md
+Disallow: /docs/
 
 Sitemap: https://boosthvacleads.com/sitemap.xml

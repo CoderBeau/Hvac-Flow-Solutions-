@@ -10,6 +10,17 @@ Live site: **[boosthvacleads.com](https://boosthvacleads.com)**
 
 <img src="docs/screenshots/homepage-mobile.jpg" alt="Homepage on a phone, with the sticky call button" width="220">
 
+## What this project demonstrates
+
+A complete small-business web platform running in production: a public site, automated lead handling, payments and messaging, and the analytics to judge ad spend. It shows work across the whole stack:
+
+- **Full-stack JavaScript:** a static front end and a serverless backend (Google Apps Script) with Google Sheets as the data store.
+- **Third-party integrations:** Stripe Checkout, Twilio SMS, Vapi voice AI, Google Analytics 4 and Google Ads conversion tracking.
+- **Business logic:** rules-based lead scoring, cap-aware round-robin routing, and fail-safe payment activation.
+- **Analytics:** campaign attribution that ties ad spend to lead quality, not just form fills.
+- **Web fundamentals:** responsive layouts, accessibility (pinch-zoom allowed, labelled forms), small fast pages, and SEO (structured data, canonical URLs, sitemap).
+- **Security and compliance:** secrets kept out of the code, token-protected endpoints, and consent-first SMS.
+
 ## What it does
 
 - **For homeowners:** a free request form (service, urgency, ZIP, optional SMS updates). Each request goes to a single vetted local contractor, who reaches out directly.
