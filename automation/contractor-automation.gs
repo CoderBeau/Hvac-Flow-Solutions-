@@ -278,7 +278,7 @@ function writeDemoLead(ss, data, verdict) {
     data.notes   || data.description || '',
     verdict.quality,
     verdict.score,
-    formatMatchedKeywords(verdict)
+    matchedKeywordsCell(verdict)
   ]);
 }
 
@@ -689,7 +689,7 @@ function writeHomeowner(ss, data, verdict) {
     data.smsConsent || 'No',   // SMS Consent — 'Yes' only if they opted in
     verdict.quality,
     verdict.score,
-    formatMatchedKeywords(verdict),
+    matchedKeywordsCell(verdict),
     '',                        // Routed To — filled in after routing
     data.term        || '',    // Keyword / Term — utm_term, the search that paid for this lead
     data.clickId     || '',    // Ad Click ID — gclid; needed for offline conversion import
@@ -756,6 +756,15 @@ function formatMatchedKeywords(verdict) {
   if (verdict.matchedGood.length) parts.push(verdict.matchedGood.map(function(k) { return '+' + k; }).join(', '));
   if (verdict.matchedBad.length)  parts.push(verdict.matchedBad.map(function(k) { return '-' + k; }).join(', '));
   return parts.join(' | ');
+}
+
+// Cell-safe version: a leading apostrophe makes Sheets store the text as-is.
+// Without it, a value starting with "+" or "-" is parsed as a formula (#NAME?).
+// The apostrophe itself is not stored or shown, so the dashboard still reads
+// "+replace, +today | -hiring".
+function matchedKeywordsCell(verdict) {
+  var text = formatMatchedKeywords(verdict);
+  return text ? "'" + text : '';
 }
 
 // ── Keywords sheet ───────────────────────────────────────────
@@ -1469,7 +1478,7 @@ function rescoreUnscoredLeads() {
       phone: r[3], service: r[7], urgency: r[8], notes: r[11]
     }, keywords);
     sheet.getRange(i + 2, 15, 1, 3)
-         .setValues([[verdict.quality, verdict.score, formatMatchedKeywords(verdict)]]);
+         .setValues([[verdict.quality, verdict.score, matchedKeywordsCell(verdict)]]);
     scored++;
   });
 
